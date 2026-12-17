@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLCKLYT — Official Site</title>
+  <link rel="icon" href="logo/blcklyt-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="no-select">
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <a href="#top" class="brand">
+      <img src="logo/blcklyt-logo.png" alt="BLCKLYT Logo" class="logo protected-media" draggable="false" />
+      <span>BLCKLYT</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#music">Music</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark and light mode">
+      Light Mode
+    </button>
+  </header>
+
+  <main id="top" class="page">
+    <!-- Editorial Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">BLCKLYT • OFFICIAL</p>
+          <h1>NEW SOUND.<br />LIVE ENERGY.</h1>
+          <p class="hero-sub">30-second previews, visuals, and direct bookings in one place.</p>
+          <div class="hero-actions">
+            <a href="#music" class="btn-primary">Listen Now</a>
+            <a id="hero-linktree" href="https://linktr.ee/yourblcklytlink" target="_blank" rel="noopener noreferrer" class="btn-outline">Linktree</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/photo1.jpg" alt="BLCKLYT Featured Visual" class="protected-media" draggable="false" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Column Visual Strip -->
+    <section class="triptych-strip">
+      <div class="triptych-item">
+        <img src="images/photo1.jpg" alt="BLCKLYT Visual 1" class="protected-media" draggable="false" />
+      </div>
+      <div class="triptych-item">
+        <img src="images/photo2.jpg" alt="BLCKLYT Visual 2" class="protected-media" draggable="false" />
+      </div>
+      <div class="triptych-item">
+        <img src="images/photo3.jpg" alt="BLCKLYT Visual 3" class="protected-media" draggable="false" />
+      </div>
+    </section>
+
+    <!-- Statement / Quote Banner -->
+    <section class="quote-banner">
+      <blockquote>“BLCKLYT — SOUND IN MOTION.”</blockquote>
+    </section>
+
+    <!-- Wide Feature Banner -->
+    <section class="wide-banner">
+      <img src="images/banner.jpg" alt="BLCKLYT Feature Banner" class="protected-media" draggable="false" />
+      <div class="wide-banner-overlay">
+        <span>BLCKLYT</span>
+        <p>UGANDA • WORLDWIDE</p>
+      </div>
+    </section>
+
+    <!-- Apple-Style Music Player Section (30s Previews + Listen More to Linktree) -->
+    <section id="music" class="section-block music-section">
+      <div class="section-inner music-layout">
+        <div class="music-info">
+          <p class="eyebrow">AUDIO PREVIEWS</p>
+          <h2>BLCKLYT / STREAM</h2>
+          <div class="rule"></div>
+          <p class="muted">
+            Tap any track to play a 30-second preview right here. Ready for the full release or streaming platforms? Hit Listen More to open the Linktree.
+          </p>
+          <a id="listen-more-btn" href="https://linktr.ee/yourblcklytlink" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            Listen More
+          </a>
+        </div>
+
+        <div class="apple-player">
+          <div class="apple-player-top">
+            <img id="np-cover" src="logo/blcklyt-logo.png" alt="Track Cover" class="np-cover protected-media" draggable="false" />
+            <div class="np-meta">
+              <span class="np-badge">30S PREVIEW</span>
+              <h3 id="np-title">Select a Track</h3>
+              <p id="np-artist" class="muted">BLCKLYT</p>
+            </div>
+          </div>
+
+          <div class="scrubber-wrap">
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="time-row">
+              <span id="np-current">0:00</span>
+              <span>0:30</span>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button id="prev-btn" class="ctrl-btn" type="button" aria-label="Previous track">⏮</button>
+            <button id="play-pause-btn" class="play-btn" type="button" disabled>Play</button>
+            <button id="next-btn" class="ctrl-btn" type="button" aria-label="Next track">⏭</button>
+          </div>
+
+          <ul id="track-list" class="apple-tracklist"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section (Photos & Videos) -->
+    <section id="gallery" class="section-block">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">VISUAL ARCHIVE</p>
+            <h2>Gallery</h2>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="photos">Photos</button>
+            <button type="button" class="tab-btn" data-tab="videos">Videos</button>
+          </div>
+        </div>
+
+        <div id="photos-grid" class="media-grid">
+          <div class="media-card">
+            <img src="images/photo1.jpg" alt="BLCKLYT Photo 1" class="protected-media" draggable="false" />
+          </div>
+          <div class="media-card">
+            <img src="images/photo2.jpg" alt="BLCKLYT Photo 2" class="protected-media" draggable="false" />
+          </div>
+          <div class="media-card">
+            <img src="images/photo3.jpg" alt="BLCKLYT Photo 3" class="protected-media" draggable="false" />
+          </div>
+        </div>
+
+        <div id="videos-grid" class="media-grid hidden">
+          <div class="media-card">
+            <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" class="protected-media">
+              <source src="videos/clip1.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="media-card">
+            <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" class="protected-media">
+              <source src="videos/clip2.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Embedded Email Form via Formspree) -->
+    <section id="contact" class="section-block alt-surface">
+      <div class="section-inner narrow">
+        <p class="eyebrow">DIRECT INBOX</p>
+        <h2>Contact & Bookings</h2>
+        <p class="muted">Send a message straight to my email.</p>
+
+        <!-- Replace YOUR_FORM_ID with your free Formspree endpoint ID -->
+        <form id="contact-form" action="https://formspree.io/f/xzegvnqe" method="POST" class="contact-form">
+          <label>
+            Name
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" placeholder="Bookings, features, press, or inquiries..." required></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Send Email</button>
+          <p id="form-status" class="muted"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Links & Contact Info Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo/blcklyt-logo.png" alt="BLCKLYT Logo" class="logo protected-media" draggable="false" />
+        <p class="muted">BLCKLYT • www.blcklytUG.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Links</h4>
+        <a id="footer-linktree" href="https://linktr.ee/yourblcklytlink" target="_blank" rel="noopener noreferrer">Linktree</a>
+        <a href="#music">Music Previews</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact Form</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <a href="mailto:bookings@blcklytug.com">bookings@blcklytug.com</a>
+        <span class="muted">Kampala, Uganda</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BLCKLYT. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
