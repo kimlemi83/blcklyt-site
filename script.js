@@ -9,16 +9,16 @@ const LINKTREE_URL = "https://linktr.ee/BLCKLYT";
 const PREVIEW_LIMIT = 60;
 const tracks = [
   {
-    title: "How Many",
+    title: "How Many (Rah's Al Ghul & BLCKLYT)",
     artist: "Rah's Al Ghul & BLCKLYT",
     file: "audio/How%20Many%20-%20Rah%27s%20Al%20Ghul%20%26%20BLCKLYT.mpeg",
-    cover: "logo/BLCKLYT%20LOGO.png"
+    cover: "images/HOW%20MANY%20-%20COVER%20ART.jpg"
   },
   {
-    title: "TRAJECTORY",
-    artist: "Rah's Al Ghul, BLCKLYT & Kavali King",
+    title: "Trajectory (Rah's Al Ghul, BLCKLYT, Kavali King)",
+    artist: "Rah's Al Ghul, BLCKLYT, Kavali King",
     file: "audio/TRAJECTORY%20-%20Rah%27s%20Al%20Ghul%2C%20BLCKLYT%20%26%20Kavali%20King.mp3",
-    cover: "logo/BLCKLYT%20LOGO.png"
+    cover: "images/TRAJECTORY%20-%20COVER%20ART%203.png"
   }
 ];
 
