@@ -425,26 +425,74 @@ body.lightbox-open .site-footer {
 .apple-tracklist {
   list-style: none;
   border-top: 1px solid var(--border);
-  padding-top: 0.5rem;
+  padding-top: 0.6rem;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .track-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.6rem 0.75rem;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
   border-radius: 10px;
-  cursor: pointer;
   font-size: 0.92rem;
+  border: 1px solid transparent;
 }
 
-.track-row:hover,
+.track-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.track-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-duration {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.row-play-btn {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.row-play-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .track-row.active {
   background: var(--bg);
+  border-color: var(--border);
   color: var(--accent);
-  font-weight: 600;
+}
+
+.track-row.active .row-play-btn {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
 }
 
 /* Gallery (Black + Infinite Carousel + Hover/Expand) */

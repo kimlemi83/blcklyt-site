@@ -5,9 +5,21 @@ const LINKTREE_URL = "https://linktr.ee/BLCKLYT";
   if (el) el.href = LINKTREE_URL;
 });
 
-// 2. 1-Minute Preview Music Player
+// 2. 1-Minute Preview Music Player (Per-Track Play Buttons + Auto-Advance & Loop)
 const PREVIEW_LIMIT = 60;
 const tracks = [
+  {
+    title: "Emiliana (Rah's Al Ghul & BLCKLYT)",
+    artist: "Rah's Al Ghul & BLCKLYT",
+    file: "audio/Emiliana%20-%20Rah%27s%20Al%20Ghul%20%26%20BLCKLYT.mp3",
+    cover: "logo/BLCKLYT%20LOGO.png"
+  },
+  {
+    title: "Lost Soul (Rah's Al Ghul & BLCKLYT)",
+    artist: "Rah's Al Ghul & BLCKLYT",
+    file: "audio/Lost%20Soul%20-%20Rah%27s%20Al%20Ghul%20%26%20BLCKLYT.mp3",
+    cover: "logo/BLCKLYT%20LOGO.png"
+  },
   {
     title: "How Many (Rah's Al Ghul & BLCKLYT)",
     artist: "Rah's Al Ghul & BLCKLYT",
@@ -24,7 +36,7 @@ const tracks = [
 
 const audio = new Audio();
 audio.preload = "metadata";
-let currentIndex = -1;
+let currentIndex = 0;
 
 const trackListEl = document.getElementById("track-list");
 const npTitle = document.getElementById("np-title");
@@ -47,7 +59,7 @@ function pauseAllVideos(exceptVideo = null) {
 function pauseAudioPreview() {
   if (!audio.paused) {
     audio.pause();
-    playPauseBtn.textContent = "Play";
+    syncPlayerUI();
   }
 }
 
@@ -58,60 +70,128 @@ function formatSec(sec) {
   return `${mins}:${rem < 10 ? "0" : ""}${rem}`;
 }
 
+function syncPlayerUI() {
+  const track = tracks[currentIndex] || tracks[0];
+  if (track) {
+    npTitle.textContent = track.title;
+    npArtist.textContent = track.artist;
+    npCover.src = track.cover;
+  }
+  const isPlaying = !audio.paused;
+  playPauseBtn.disabled = tracks.length === 0;
+  playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
+
+  trackListEl.querySelectorAll(".track-row").forEach((row, idx) => {
+    const isCurrent = idx === currentIndex;
+    row.classList.toggle("active", isCurrent);
+    const btn = row.querySelector(".row-play-btn");
+    if (btn) {
+      btn.textContent = isCurrent && isPlaying ? "Pause" : "Play";
+      btn.setAttribute("aria-label", `${isCurrent && isPlaying ? "Pause" : "Play"} ${tracks[idx].title}`);
+    }
+  });
+}
+
 function renderTrackList() {
   trackListEl.innerHTML = "";
   tracks.forEach((track, idx) => {
     const li = document.createElement("li");
     li.className = "track-row" + (idx === currentIndex ? " active" : "");
-    li.innerHTML = `<span>${idx + 1}. ${track.title}</span><span>1:00</span>`;
-    li.addEventListener("click", () => loadAndPlay(idx));
+
+    const info = document.createElement("div");
+    info.className = "track-info";
+    info.innerHTML = `
+      <span class="track-title">${idx + 1}. ${track.title}</span>
+      <span class="track-duration">1:00 preview</span>
+    `;
+
+    const actions = document.createElement("div");
+    actions.className = "track-actions";
+
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "row-play-btn";
+    playBtn.textContent = "Play";
+    playBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (currentIndex === idx && !audio.paused) {
+        audio.pause();
+        syncPlayerUI();
+      } else {
+        loadAndPlay(idx, currentIndex === idx ? audio.currentTime : 0);
+      }
+    });
+
+    actions.appendChild(playBtn);
+    li.appendChild(info);
+    li.appendChild(actions);
+    li.addEventListener("click", () => loadAndPlay(idx, 0));
     trackListEl.appendChild(li);
+  });
+  syncPlayerUI();
+}
+
+function loadAndPlay(idx, startAt = 0) {
+  if (idx < 0 || idx >= tracks.length) return;
+  pauseAllVideos();
+  const track = tracks[idx];
+  const isSameTrack = currentIndex === idx && audio.src.endsWith(track.file);
+  currentIndex = idx;
+
+  if (!isSameTrack) {
+    audio.src = track.file;
+  }
+  audio.currentTime = Math.min(startAt, PREVIEW_LIMIT - 0.25);
+  npCurrent.textContent = formatSec(audio.currentTime);
+  progressFill.style.width = `${(Math.min(audio.currentTime, PREVIEW_LIMIT) / PREVIEW_LIMIT) * 100}%`;
+  syncPlayerUI();
+
+  audio.play().then(() => {
+    syncPlayerUI();
+  }).catch(() => {
+    syncPlayerUI();
   });
 }
 
-function loadAndPlay(idx) {
-  if (idx < 0 || idx >= tracks.length) return;
-  pauseAllVideos();
-  currentIndex = idx;
-  const track = tracks[idx];
-  audio.src = track.file;
-  audio.currentTime = 0;
-  npTitle.textContent = track.title;
-  npArtist.textContent = track.artist;
-  npCover.src = track.cover;
-  playPauseBtn.disabled = false;
-  audio.play().catch(() => {});
-  playPauseBtn.textContent = "Pause";
-  renderTrackList();
+function advanceToNextTrack(autoplay = true) {
+  if (!tracks.length) return;
+  const nextIdx = (currentIndex + 1) % tracks.length;
+  if (autoplay) {
+    loadAndPlay(nextIdx, 0);
+  } else {
+    currentIndex = nextIdx;
+    audio.src = tracks[nextIdx].file;
+    audio.currentTime = 0;
+    npCurrent.textContent = "0:00";
+    progressFill.style.width = "0%";
+    syncPlayerUI();
+  }
 }
 
 playPauseBtn.addEventListener("click", () => {
-  if (currentIndex === -1 && tracks.length > 0) {
-    loadAndPlay(0);
-    return;
-  }
+  if (!tracks.length) return;
   if (audio.paused) {
-    pauseAllVideos();
-    if (audio.currentTime >= PREVIEW_LIMIT) audio.currentTime = 0;
-    audio.play().catch(() => {});
-    playPauseBtn.textContent = "Pause";
+    const resumeTime = audio.currentTime >= PREVIEW_LIMIT ? 0 : audio.currentTime;
+    loadAndPlay(currentIndex, resumeTime);
   } else {
     audio.pause();
-    playPauseBtn.textContent = "Play";
+    syncPlayerUI();
   }
 });
 
 prevBtn.addEventListener("click", () => {
   if (!tracks.length) return;
   const prevIdx = currentIndex <= 0 ? tracks.length - 1 : currentIndex - 1;
-  loadAndPlay(prevIdx);
+  loadAndPlay(prevIdx, 0);
 });
 
 nextBtn.addEventListener("click", () => {
-  if (!tracks.length) return;
-  const nextIdx = (currentIndex + 1) % tracks.length;
-  loadAndPlay(nextIdx);
+  advanceToNextTrack(true);
 });
+
+audio.addEventListener("play", syncPlayerUI);
+audio.addEventListener("pause", syncPlayerUI);
+audio.addEventListener("ended", () => advanceToNextTrack(true));
 
 audio.addEventListener("timeupdate", () => {
   const clamped = Math.min(audio.currentTime, PREVIEW_LIMIT);
@@ -120,10 +200,7 @@ audio.addEventListener("timeupdate", () => {
 
   if (audio.currentTime >= PREVIEW_LIMIT) {
     audio.pause();
-    audio.currentTime = 0;
-    npCurrent.textContent = "0:00";
-    progressFill.style.width = "0%";
-    playPauseBtn.textContent = "Play";
+    advanceToNextTrack(true);
   }
 });
 
