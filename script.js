@@ -480,4 +480,3 @@ contactForm.addEventListener("submit", async (e) => {
     formStatus.textContent = "Network error. Please try again.";
   }
 });
-```[cite: 6]
