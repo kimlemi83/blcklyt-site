@@ -145,10 +145,6 @@ const GALLERY_MEDIA = {
       caption: "Hiphop Awards recap (1:00 Preview)"
     },
     {
-      src: "gallery/videos/OUTSIDE%20INTERFERENCE%20-%20STUDIO%20SESSION%20(1).mp4",
-      caption: "OUTSIDE INTERFERENCE - STUDIO SESSION (1:00 Preview)"
-    },
-    {
       src: "gallery/videos/TO%20THE%20GRAVE%20TO%20THE%20GRAVE%20-%20STUDIO%20SESSION.mp4",
       caption: "TO THE GRAVE - STUDIO SESSION (1:00 Preview)"
     },
@@ -484,3 +480,4 @@ contactForm.addEventListener("submit", async (e) => {
     formStatus.textContent = "Network error. Please try again.";
   }
 });
+```[cite: 6]
