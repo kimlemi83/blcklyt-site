@@ -1,33 +1,25 @@
-// 1. Dark / Light Mode Toggle
-const themeToggle = document.getElementById("theme-toggle");
-const rootEl = document.documentElement;
-
-function applyTheme(theme) {
-  rootEl.setAttribute("data-theme", theme);
-  themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
-  localStorage.setItem("blcklyt-theme", theme);
-}
-
-const savedTheme = localStorage.getItem("blcklyt-theme") || "dark";
-applyTheme(savedTheme);
-
-themeToggle.addEventListener("click", () => {
-  const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
-});
-
-// 2. Linktree URL (update once in one place)
-const LINKTREE_URL = "https://linktr.ee/yourblcklytlink";
+// 1. Linktree URL (update once in one place)
+const LINKTREE_URL = "https://linktr.ee/BLCKLYT";
 ["hero-linktree", "listen-more-btn", "footer-linktree"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) el.href = LINKTREE_URL;
 });
 
-// 3. Apple-Style 30-Second Preview Music Player
-const PREVIEW_LIMIT = 30;
+// 2. 1-Minute Preview Music Player
+const PREVIEW_LIMIT = 60;
 const tracks = [
-  { title: "Track 1", artist: "BLCKLYT", file: "audio/track1.mp3", cover: "logo/blcklyt-logo.png" },
-  { title: "Track 2", artist: "BLCKLYT", file: "audio/track2.mp3", cover: "logo/blcklyt-logo.png" }
+  {
+    title: "How Many",
+    artist: "Rah's Al Ghul & BLCKLYT",
+    file: "audio/How%20Many%20-%20Rah%27s%20Al%20Ghul%20%26%20BLCKLYT.mpeg",
+    cover: "logo/BLCKLYT%20LOGO.png"
+  },
+  {
+    title: "TRAJECTORY",
+    artist: "Rah's Al Ghul, BLCKLYT & Kavali King",
+    file: "audio/TRAJECTORY%20-%20Rah%27s%20Al%20Ghul%2C%20BLCKLYT%20%26%20Kavali%20King.mp3",
+    cover: "logo/BLCKLYT%20LOGO.png"
+  }
 ];
 
 const audio = new Audio();
@@ -44,9 +36,26 @@ const playPauseBtn = document.getElementById("play-pause-btn");
 const prevBtn = document.getElementById("prev-btn");
 const nextBtn = document.getElementById("next-btn");
 
+function pauseAllVideos(exceptVideo = null) {
+  document.querySelectorAll("video").forEach((video) => {
+    if (video !== exceptVideo && !video.paused) {
+      video.pause();
+    }
+  });
+}
+
+function pauseAudioPreview() {
+  if (!audio.paused) {
+    audio.pause();
+    playPauseBtn.textContent = "Play";
+  }
+}
+
 function formatSec(sec) {
-  const s = Math.floor(sec);
-  return `0:${s < 10 ? "0" : ""}${s}`;
+  const s = Math.min(Math.floor(sec), PREVIEW_LIMIT);
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${mins}:${rem < 10 ? "0" : ""}${rem}`;
 }
 
 function renderTrackList() {
@@ -54,7 +63,7 @@ function renderTrackList() {
   tracks.forEach((track, idx) => {
     const li = document.createElement("li");
     li.className = "track-row" + (idx === currentIndex ? " active" : "");
-    li.innerHTML = `<span>${idx + 1}. ${track.title}</span><span>0:30</span>`;
+    li.innerHTML = `<span>${idx + 1}. ${track.title}</span><span>1:00</span>`;
     li.addEventListener("click", () => loadAndPlay(idx));
     trackListEl.appendChild(li);
   });
@@ -62,6 +71,7 @@ function renderTrackList() {
 
 function loadAndPlay(idx) {
   if (idx < 0 || idx >= tracks.length) return;
+  pauseAllVideos();
   currentIndex = idx;
   const track = tracks[idx];
   audio.src = track.file;
@@ -81,6 +91,7 @@ playPauseBtn.addEventListener("click", () => {
     return;
   }
   if (audio.paused) {
+    pauseAllVideos();
     if (audio.currentTime >= PREVIEW_LIMIT) audio.currentTime = 0;
     audio.play().catch(() => {});
     playPauseBtn.textContent = "Pause";
@@ -110,13 +121,165 @@ audio.addEventListener("timeupdate", () => {
   if (audio.currentTime >= PREVIEW_LIMIT) {
     audio.pause();
     audio.currentTime = 0;
+    npCurrent.textContent = "0:00";
+    progressFill.style.width = "0%";
     playPauseBtn.textContent = "Play";
   }
 });
 
 renderTrackList();
 
-// 4. Gallery Tab Switcher
+// 3. Gallery Media (Photos from gallery/photos, Videos from videos/ with 1-minute preview cap)
+const VIDEO_MAX_SECONDS = 60;
+const GALLERY_MEDIA = {
+  photos: [
+    { file: "photo1.jpg", caption: "Gallery Photo 1" },
+    { file: "photo2.jpg", caption: "Gallery Photo 2" },
+    { file: "photo3.jpg", caption: "Gallery Photo 3" }
+  ],
+  videos: [
+    { src: "videos/Hiphop%20Awards%20recap.mp4", caption: "Hiphop Awards recap (1:00 Preview)" }
+  ]
+};
+
+const photosTrackEl = document.getElementById("gallery-photos-track");
+const videosTrackEl = document.getElementById("gallery-videos-track");
+
+function enforceOneMinuteLimit(videoEl) {
+  videoEl.addEventListener("play", () => {
+    pauseAudioPreview();
+    pauseAllVideos(videoEl);
+  });
+  videoEl.addEventListener("timeupdate", () => {
+    if (videoEl.currentTime >= VIDEO_MAX_SECONDS) {
+      videoEl.pause();
+      videoEl.currentTime = 0;
+    }
+  });
+  videoEl.addEventListener("seeking", () => {
+    if (videoEl.currentTime > VIDEO_MAX_SECONDS) {
+      videoEl.currentTime = VIDEO_MAX_SECONDS;
+    }
+  });
+}
+
+function buildGalleryTracks() {
+  photosTrackEl.innerHTML = GALLERY_MEDIA.photos
+    .map((item) => {
+      const src = `gallery/photos/${encodeURIComponent(item.file)}`;
+      return `
+        <div class="media-card">
+          <img
+            src="${src}"
+            alt="${item.caption}"
+            class="protected-media lightbox-trigger"
+            data-type="image"
+            data-src="${src}"
+            data-caption="${item.caption}"
+            draggable="false"
+          />
+        </div>
+      `;
+    })
+    .join("");
+
+  videosTrackEl.innerHTML = GALLERY_MEDIA.videos
+    .map((item) => `
+      <div class="media-card">
+        <video
+          controls
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          playsinline
+          preload="metadata"
+          class="protected-media lightbox-trigger"
+          data-type="video"
+          data-src="${item.src}"
+          data-caption="${item.caption}"
+        >
+          <source src="${item.src}" type="video/mp4" />
+        </video>
+      </div>
+    `)
+    .join("");
+
+  videosTrackEl.querySelectorAll("video").forEach(enforceOneMinuteLimit);
+}
+
+buildGalleryTracks();
+
+// 4. Infinite Smooth Auto-Scroll Carousels (Gallery Only; Pause on Hover / Focus / Lightbox)
+let lightboxOpen = false;
+const carouselControllers = [];
+
+function initGalleryCarousels() {
+  document.querySelectorAll("#gallery [data-carousel]").forEach((viewport) => {
+    const track = viewport.querySelector(".carousel-track");
+    if (!track) return;
+
+    const originals = Array.from(track.children);
+    if (originals.length < 2) return;
+
+    originals.forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("video").forEach((v) => {
+        v.muted = true;
+        enforceOneMinuteLimit(v);
+      });
+      track.appendChild(clone);
+    });
+
+    const state = {
+      viewport,
+      track,
+      offset: 0,
+      paused: false,
+      speed: 28
+    };
+
+    viewport.addEventListener("pointerenter", () => {
+      state.paused = true;
+    });
+    viewport.addEventListener("pointerleave", () => {
+      state.paused = false;
+    });
+    viewport.addEventListener("focusin", () => {
+      state.paused = true;
+    });
+    viewport.addEventListener("focusout", () => {
+      state.paused = false;
+    });
+
+    carouselControllers.push(state);
+  });
+
+  let lastTime = performance.now();
+  function tick(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    carouselControllers.forEach((state) => {
+      if (lightboxOpen || state.paused || state.viewport.classList.contains("hidden")) return;
+      const halfWidth = state.track.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+
+      state.offset += state.speed * dt;
+      if (state.offset >= halfWidth) {
+        state.offset -= halfWidth;
+      }
+      state.track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+    });
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+}
+
+initGalleryCarousels();
+
+// 5. Gallery Tab Switcher
 const tabBtns = document.querySelectorAll(".tab-btn");
 const photosGrid = document.getElementById("photos-grid");
 const videosGrid = document.getElementById("videos-grid");
@@ -131,14 +294,152 @@ tabBtns.forEach((btn) => {
   });
 });
 
-// 5. Media Download Deterrence (context menu & drag block on media/page)
+// 6. Expanded Lightbox (Gallery Only: Arrows, Keyboard, Swipe, Outside Click, Green X)
+const lightbox = document.getElementById("lightbox");
+const lightboxStage = document.getElementById("lightbox-stage");
+const lightboxWrap = document.getElementById("lightbox-media-wrap");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+const lightboxPrev = document.getElementById("lightbox-prev");
+const lightboxNext = document.getElementById("lightbox-next");
+
+function getUniqueMediaItems() {
+  const seen = new Set();
+  const items = [];
+  document.querySelectorAll("#gallery .lightbox-trigger").forEach((el) => {
+    if (el.closest('[aria-hidden="true"]')) return;
+    const src = el.dataset.src || el.getAttribute("src");
+    const type = el.dataset.type || (el.tagName === "VIDEO" ? "video" : "image");
+    const caption = el.dataset.caption || el.getAttribute("alt") || "BLCKLYT Media";
+    const key = `${type}:${src}`;
+    if (!src || seen.has(key)) return;
+    seen.add(key);
+    items.push({ type, src, caption });
+  });
+  return items;
+}
+
+let mediaItems = getUniqueMediaItems();
+let activeMediaIndex = 0;
+
+function renderLightboxItem() {
+  mediaItems = getUniqueMediaItems();
+  if (!mediaItems.length) return;
+  activeMediaIndex = ((activeMediaIndex % mediaItems.length) + mediaItems.length) % mediaItems.length;
+  const item = mediaItems[activeMediaIndex];
+
+  lightboxWrap.innerHTML = "";
+  if (item.type === "video") {
+    const video = document.createElement("video");
+    video.src = item.src;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute("controlsList", "nodownload noplaybackrate");
+    video.disablePictureInPicture = true;
+    enforceOneMinuteLimit(video);
+    lightboxWrap.appendChild(video);
+  } else {
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.caption;
+    img.draggable = false;
+    lightboxWrap.appendChild(img);
+  }
+
+  lightboxCaption.textContent = `${item.caption} (${activeMediaIndex + 1} / ${mediaItems.length})`;
+}
+
+function openLightboxBySrc(src, type) {
+  mediaItems = getUniqueMediaItems();
+  const found = mediaItems.findIndex((m) => m.src === src && (!type || m.type === type));
+  activeMediaIndex = found >= 0 ? found : 0;
+  lightboxOpen = true;
+  document.body.classList.add("lightbox-open");
+  lightbox.classList.remove("hidden");
+  renderLightboxItem();
+}
+
+function closeLightbox() {
+  const activeVideo = lightboxWrap.querySelector("video");
+  if (activeVideo) activeVideo.pause();
+  lightboxOpen = false;
+  document.body.classList.remove("lightbox-open");
+  lightbox.classList.add("hidden");
+  lightboxWrap.innerHTML = "";
+}
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("#gallery .lightbox-trigger");
+  if (!trigger) return;
+  if (trigger.tagName === "VIDEO") {
+    e.preventDefault();
+  }
+  const src = trigger.dataset.src || trigger.getAttribute("src");
+  const type = trigger.dataset.type || (trigger.tagName === "VIDEO" ? "video" : "image");
+  openLightboxBySrc(src, type);
+});
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+lightboxPrev.addEventListener("click", (e) => {
+  e.stopPropagation();
+  activeMediaIndex -= 1;
+  renderLightboxItem();
+});
+
+lightboxNext.addEventListener("click", (e) => {
+  e.stopPropagation();
+  activeMediaIndex += 1;
+  renderLightboxItem();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!lightboxOpen) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") {
+    activeMediaIndex -= 1;
+    renderLightboxItem();
+  }
+  if (e.key === "ArrowRight") {
+    activeMediaIndex += 1;
+    renderLightboxItem();
+  }
+});
+
+// Touch Swipe Support on Smart Devices
+let touchStartX = 0;
+let touchStartY = 0;
+
+lightboxStage.addEventListener("touchstart", (e) => {
+  if (!e.touches.length) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+lightboxStage.addEventListener("touchend", (e) => {
+  if (!e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+    if (dx < 0) activeMediaIndex += 1;
+    else activeMediaIndex -= 1;
+    renderLightboxItem();
+  }
+}, { passive: true });
+
+// 7. Media Download Deterrence
 document.addEventListener("contextmenu", (e) => {
-  if (e.target.closest(".protected-media, .media-card, .apple-player")) {
+  if (e.target.closest(".protected-media, .media-card, .apple-player, .lightbox")) {
     e.preventDefault();
   }
 });
 
-// 6. Formspree Async Feedback
+// 8. Formspree Async Feedback
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
