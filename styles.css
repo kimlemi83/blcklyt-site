@@ -220,6 +220,13 @@ body.lightbox-open .site-footer {
   border-color: var(--text);
 }
 
+/* About Section (Black) */
+.about-copy {
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
 /* Triptych (Balanced Black Band, Edge-to-Edge, No Gaps, No Rounded Corners) */
 .triptych-strip {
   width: 100%;
@@ -251,7 +258,7 @@ body.lightbox-open .site-footer {
   display: block;
 }
 
-/* Quote Banner (White) */
+/* Quote Banner (Black BG, White Text) */
 .quote-banner {
   text-align: center;
   padding: 2.5rem 1.5rem;
