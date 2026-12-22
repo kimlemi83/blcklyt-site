@@ -79,15 +79,17 @@ function syncPlayerUI() {
   }
   const isPlaying = !audio.paused;
   playPauseBtn.disabled = tracks.length === 0;
-  playPauseBtn.textContent = isPlaying ? "Pause" : "Play";
+  playPauseBtn.textContent = isPlaying ? "❚❚" : "▶";
+  playPauseBtn.setAttribute("aria-label", isPlaying ? "Pause preview" : "Play preview");
 
   trackListEl.querySelectorAll(".track-row").forEach((row, idx) => {
     const isCurrent = idx === currentIndex;
     row.classList.toggle("active", isCurrent);
     const btn = row.querySelector(".row-play-btn");
     if (btn) {
-      btn.textContent = isCurrent && isPlaying ? "Pause" : "Play";
-      btn.setAttribute("aria-label", `${isCurrent && isPlaying ? "Pause" : "Play"} ${tracks[idx].title}`);
+      const rowPlaying = isCurrent && isPlaying;
+      btn.textContent = rowPlaying ? "❚❚" : "▶";
+      btn.setAttribute("aria-label", `${rowPlaying ? "Pause" : "Play"} ${tracks[idx].title}`);
     }
   });
 }
@@ -111,7 +113,7 @@ function renderTrackList() {
     const playBtn = document.createElement("button");
     playBtn.type = "button";
     playBtn.className = "row-play-btn";
-    playBtn.textContent = "Play";
+    playBtn.textContent = "▶";
     playBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       if (currentIndex === idx && !audio.paused) {
@@ -533,7 +535,28 @@ document.addEventListener("contextmenu", (e) => {
   }
 });
 
-// 8. Formspree Async Feedback
+// 8. Footer Phone Links (Open Dialer on Mobile, Copy on Desktop/Tablet)
+const phoneStatusEl = document.getElementById("phone-copy-status");
+const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+document.querySelectorAll(".phone-link").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const phoneText = link.dataset.phone || link.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phoneText).catch(() => {});
+    }
+    if (!isMobileDevice) {
+      e.preventDefault();
+      if (phoneStatusEl) {
+        phoneStatusEl.textContent = `Copied ${phoneText}`;
+      }
+    } else if (phoneStatusEl) {
+      phoneStatusEl.textContent = `Opening dialer for ${phoneText}`;
+    }
+  });
+});
+
+// 9. Formspree Async Feedback
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
@@ -541,7 +564,7 @@ contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const actionUrl = contactForm.getAttribute("action");
   if (!actionUrl || actionUrl.includes("YOUR_FORM_ID")) {
-    formStatus.textContent = "Add your Formspree form ID in index.html so messages send to your email.";
+    formStatus.textContent = "Add your Formspree form ID in index.html so messages send to blcklyt.music@gmail.com.";
     return;
   }
   formStatus.textContent = "Sending...";
@@ -552,7 +575,7 @@ contactForm.addEventListener("submit", async (e) => {
       headers: { Accept: "application/json" }
     });
     if (res.ok) {
-      formStatus.textContent = "Sent! Your message has been delivered.";
+      formStatus.textContent = "Sent! Your message has been delivered to blcklyt.music@gmail.com.";
       contactForm.reset();
     } else {
       formStatus.textContent = "Could not send right now. Please try again.";
