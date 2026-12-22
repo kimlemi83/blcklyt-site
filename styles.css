@@ -49,7 +49,6 @@ body.lightbox-open .site-footer {
 
 .protected-media {
   -webkit-user-drag: none;
-  user-drag: none;
   pointer-events: auto;
 }
 
@@ -652,6 +651,23 @@ body.lightbox-open .site-footer {
   border-bottom: 1px solid var(--border);
 }
 
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.footer-domain {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-domain:hover {
+  color: var(--text);
+}
+
 .footer-col {
   display: flex;
   flex-direction: column;
@@ -680,6 +696,16 @@ body.lightbox-open .site-footer {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
+}
+
+.phone-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.phone-links a:hover {
+  color: var(--text);
 }
 
 .phone-sep {
