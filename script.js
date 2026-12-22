@@ -145,7 +145,7 @@ const GALLERY_MEDIA = {
       caption: "Hiphop Awards recap (1:00 Preview)"
     },
     {
-      src: "gallery/videos/OUTSIDE%20INTERFERENCE%20-%20STUDIO%20SESSION%20(1).mp4",
+      src: "gallery/videos/OUTSIDE%20INTERFERENCE%20-%20STUDIO%20SESSION%20(1)_.mp4",
       caption: "OUTSIDE INTERFERENCE - STUDIO SESSION (1:00 Preview)"
     },
     {
