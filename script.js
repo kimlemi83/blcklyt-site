@@ -129,16 +129,33 @@ audio.addEventListener("timeupdate", () => {
 
 renderTrackList();
 
-// 3. Gallery Media (Photos from gallery/photos, Videos from videos/ with 1-minute preview cap)
+// 3. Gallery Section Media (Photos from gallery/photos, Videos with 1-minute preview cap)
 const VIDEO_MAX_SECONDS = 60;
 const GALLERY_MEDIA = {
   photos: [
-    { file: "photo1.jpg", caption: "Gallery Photo 1" },
-    { file: "photo2.jpg", caption: "Gallery Photo 2" },
-    { file: "photo3.jpg", caption: "Gallery Photo 3" }
+    { file: "VERT 2.png", caption: "VERT 2" },
+    { file: "Sun'Smokk - Budo League (2026).jpeg", caption: "Sun'Smokk - Budo League (2026)" },
+    { file: "Zynti - Budo League (2026).jpeg", caption: "Zynti - Budo League (2026)" },
+    { file: "OUTSIDE INTERFERENCE - COVER ART 3 (TRACKLIST).png", caption: "OUTSIDE INTERFERENCE - COVER ART 3 (TRACKLIST)" },
+    { file: "OUTSIDE-INTERFERENCE---TSHIRT-DESSIGN.png", caption: "OUTSIDE INTERFERENCE - TSHIRT DESIGN" }
   ],
   videos: [
-    { src: "videos/Hiphop%20Awards%20recap.mp4", caption: "Hiphop Awards recap (1:00 Preview)" }
+    {
+      src: "videos/Hiphop%20Awards%20recap.mp4",
+      caption: "Hiphop Awards recap (1:00 Preview)"
+    },
+    {
+      src: "gallery/videos/OUTSIDE%20INTERFERENCE%20-%20STUDIO%20SESSION%20(1).mp4",
+      caption: "OUTSIDE INTERFERENCE - STUDIO SESSION (1:00 Preview)"
+    },
+    {
+      src: "gallery/videos/TO%20THE%20GRAVE%20TO%20THE%20GRAVE%20-%20STUDIO%20SESSION.mp4",
+      caption: "TO THE GRAVE - STUDIO SESSION (1:00 Preview)"
+    },
+    {
+      src: "gallery/videos/TRAJECTORY%20-%20VISUALIZER.mp4.mp4",
+      caption: "TRAJECTORY - VISUALIZER (1:00 Preview)"
+    }
   ]
 };
 
